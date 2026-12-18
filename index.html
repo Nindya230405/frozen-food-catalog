@@ -163,6 +163,26 @@
         align-items: center;
         gap: clamp(28px, 6vw, 72px);
       }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        margin-bottom: 24px;
+        padding: 0 14px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: var(--radius-full);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+      }
+
+      .back-link:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
       
       .header-eyebrow {
         display: inline-flex;
@@ -894,108 +914,6 @@
     <script type="text/babel">
       const { useState, useEffect } = React;
 
-      function buatFoto(label, bgHex, accentHex) {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bgHex}"/><circle cx="200" cy="175" r="78" fill="${accentHex}" opacity="0.18"/><rect x="135" y="130" width="130" height="90" rx="18" fill="${accentHex}"/><text x="200" y="183" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#ffffff">FROZEN</text><text x="200" y="295" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#0f172a">${label}</text></svg>`;
-        return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-      }
-
-      const FROZEN_PRODUCTS = [
-        {
-          id: 1,
-          title: "Dimsum Ayam Udang Family Pack (Isi 25)",
-          category: "Dimsum",
-          brand: "Violet Homemade",
-          price: 65000,
-          stock: 20,
-          thumbnail: buatFoto("Dimsum Ayam", "#eff6ff", "#2563eb"),
-        },
-        {
-          id: 2,
-          title: "Dimsum Mentai Keju Box (Isi 20)",
-          category: "Dimsum",
-          brand: "Violet Homemade",
-          price: 75000,
-          stock: 12,
-          thumbnail: buatFoto("Dimsum Mentai", "#fef3c7", "#d97706"),
-        },
-        {
-          id: 3,
-          title: "Crispy Chicken Nugget 1kg",
-          category: "Olahan Ayam",
-          brand: "Fiesta",
-          price: 62000,
-          stock: 18,
-          thumbnail: buatFoto("Chicken Nugget", "#ecfdf5", "#059669"),
-        },
-        {
-          id: 4,
-          title: "Spicy Chicken Wings 500gr (2 Pack)",
-          category: "Olahan Ayam",
-          brand: "Fiesta",
-          price: 88000,
-          stock: 9,
-          thumbnail: buatFoto("Spicy Wings", "#fee2e2", "#dc2626"),
-        },
-        {
-          id: 5,
-          title: "Beef Cocktail Sausage 500gr",
-          category: "Sosis & Bakso",
-          brand: "Kanzler",
-          price: 58000,
-          stock: 15,
-          thumbnail: buatFoto("Beef Sausage", "#eff6ff", "#1d4ed8"),
-        },
-        {
-          id: 6,
-          title: "Bakso Sapi Urat Premium 500gr (2 Pack)",
-          category: "Sosis & Bakso",
-          brand: "So Good",
-          price: 72000,
-          stock: 10,
-          thumbnail: buatFoto("Bakso Sapi", "#f1f5f9", "#475569"),
-        },
-        {
-          id: 7,
-          title: "Chicken Katsu Renyah 500gr (2 Pack)",
-          category: "Olahan Ayam",
-          brand: "So Good",
-          price: 82000,
-          stock: 14,
-          thumbnail: buatFoto("Chicken Katsu", "#fef3c7", "#b45309"),
-        },
-        {
-          id: 8,
-          title: "Risoles Mayo Smoked Beef Box (Isi 15)",
-          category: "Camilan Beku",
-          brand: "Violet Homemade",
-          price: 55000,
-          stock: 25,
-          thumbnail: buatFoto("Risoles Mayo", "#ecfdf5", "#047857"),
-        },
-        {
-          id: 9,
-          title: "Cireng Rujak Krispi Paket Hemat (Isi 30)",
-          category: "Camilan Beku",
-          brand: "",
-          price: 50000,
-          stock: 30,
-          thumbnail: buatFoto("Cireng Rujak", "#f1f5f9", "#0f172a"),
-        },
-        {
-          id: 10,
-          title: "Beef Frankfurter Jumbo 1kg",
-          category: "Sosis & Bakso",
-          brand: "Kanzler",
-          price: 95000,
-          stock: 7,
-          thumbnail: buatFoto("Frankfurter", "#eff6ff", "#2563eb"),
-        },
-      ];
-
-      const AKHIRAN = ".jpg";
-  const FOTO = ["Steamed_chicken_shrimp_dimsum","Dimsum_mentai_keju","Crispy_chicken_nugget","Spicy_chicken_wings","Beef_cocktail_sausage","Bakso_sapi","Crispy_chicken_katsu","Risoles_Mayo_Smoked_Beef","Cireng_rujak_krispi","Beef_Frankfurter"];
-  FROZEN_PRODUCTS.forEach((p, i) => (p.thumbnail = FOTO[i] + AKHIRAN));
-
       // Komponen kartu produk tunggal
 function ProductCard({ product, animationDelay }) {
   const { thumbnail, title, category, price, stock } = product;
@@ -1139,6 +1057,9 @@ const filteredProducts = products.filter((item) => {
           <>
             <header className="header">
               <div className="container">
+                <a className="back-link" href="https://nindyadwilestari-portofolio.vercel.app/">
+                  ← Kembali ke Portofolio
+                </a>
                 <div className="hero-layout">
                   <div className="hero-copy">
                     <p className="header-eyebrow">KATALOG ONLINE</p>
@@ -1205,7 +1126,7 @@ const filteredProducts = products.filter((item) => {
               </div>
             </section>
 
-            <main className="container main-content">
+            <main id="product-grid" className="container main-content">
               {loading && <LoadingGrid />}
 
               {!loading && error && (
@@ -1257,7 +1178,7 @@ const filteredProducts = products.filter((item) => {
                       <p className="state-title">Produk tidak ditemukan</p>
                     </div>
                   ) : (
-                    <section id="product-grid" className="product-grid" aria-label="Daftar Produk">
+                    <section className="product-grid" aria-label="Daftar Produk">
                       {filteredProducts.map((item, index) => (
                         <ProductCard
                           key={item.id}
